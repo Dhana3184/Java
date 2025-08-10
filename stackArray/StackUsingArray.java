@@ -1,0 +1,35 @@
+package stackArray;
+
+public class StackUsingArray {
+	int cap=5;
+	int top=-1;
+	String arr[]=new String[cap];
+	void push(String data) {
+		if(top>=cap-1) {
+			System.out.println("Stack overflow");
+			return;
+		}
+		arr[++top]=data;
+	}
+	String pop() {
+		if(top<=-1) {
+			return null;
+		}
+		return arr[top--];
+	}
+	String peek() {
+		if(top<=-1) {
+			return null;
+		}
+		return arr[top];
+	}
+	int size() {
+		return top+1;
+	}
+	boolean isEmpty() {
+		if(top==-1) {
+			return true;
+		}
+		return false;
+	}
+}
